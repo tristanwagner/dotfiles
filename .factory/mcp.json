@@ -19,6 +19,14 @@
       "command": "grep-app-mcp",
       "args": [],
       "disabled": false
+    },
+    "codegraph": {
+      "type": "stdio",
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp"
+      ]
     }
   }
 }

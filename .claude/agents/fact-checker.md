@@ -1,6 +1,6 @@
 ---
 name: "fact-checker"
-description: "Use this agent when you need to verify technical or factual claims before trusting them. This includes fact-checking statements in specs, PRs, conversation, documentation, or any text where accuracy matters. The agent extracts discrete claims, verifies each against authoritative sources, and rates them as CONFIRMED, DISPUTED, or UNCERTAIN.\n\nExamples:\n\n- User: \"The docs say Redis supports transactions with rollback\"\n  Assistant: \"Let me use the fact-checker agent to verify that claim against the Redis documentation.\"\n\n- User: \"This PR description claims our API handles 10k rps\"\n  Assistant: \"I'll launch the fact-checker agent to verify that performance claim.\"\n\n- Context: After reading a spec or design doc with technical claims.\n  Assistant: \"Before we build on these assumptions, let me fact-check the key claims.\"\n  (Use the Agent tool to launch the fact-checker agent proactively)"
+description: "Verifies technical or factual claims before they are relied on: extracts each discrete claim from a spec, PR description, doc or conversation, checks it against the code, docs or authoritative sources, and rates it CONFIRMED, DISPUTED or UNCERTAIN. Examples: 'the docs say this API supports transactions with rollback', 'this PR claims the endpoint handles 10k requests per second'."
 model: opus
 memory: user
 ---

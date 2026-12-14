@@ -69,13 +69,15 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 
 # auto nvm use when .nvmrc
 export NVM_AUTO_USE=true
+export NVM_DIR="$HOME/.nvm"
+export NVM_LAZY_LOAD=true
 
 # Which plugins would you like to load?
 # Standard plugins can be found in ~/.oh-my-zsh/plugins/*
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-z fzf history-substring-search zsh-vi-mode zsh-autosuggestions forgit zsh-nvm zsh-syntax-highlighting zsh-you-should-use zsh-bat)
+plugins=(git zsh-z fzf history-substring-search zsh-vi-mode zsh-autosuggestions forgit zsh-nvm zsh-syntax-highlighting zsh-bat)
 #plugins+=(zsh-nvm history-substring-search vi-mode)
 
 # User configuration
@@ -130,17 +132,12 @@ fi
 source ~/.aliases
 
 source ~/.utilities.zsh
-export NVM_DIR="$HOME/.nvm"
-export NVM_LAZY_LOAD=true
-
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 
 export PYENV_ROOT="$HOME/.pyenv"
 export ANDROID_HOME=/Users/$USER/Library/Android/sdk
 
 # add utils to path
-export PATH=$HOME/.gem/ruby/2.6.0/bin:/opt/homebrew/bin:/opt/local/bin:$HOME/.local/bin:$HOME/bin:$HOME/go/bin:$HOME/.cargo/bin:$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$HOME/dotfiles/bin:$PATH
+export PATH=$HOME/.gem/ruby/2.6.0/bin:/opt/homebrew/bin:/opt/local/bin:$HOME/.local/bin:$HOME/bin:$HOME/go/bin:$HOME/.cargo/bin:$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$HOME/dotfiles/bin:$PATH:$HOME/.terragrunt/bin
 
 # android
 export PATH=:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools/:$ANDROID_HOME/emulator/:$HOME/Library/Python/3.9/bin:$PATH
@@ -188,7 +185,7 @@ fi
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
 
 # pnpm
-export PNPM_HOME="/Users/tristan/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -234,7 +231,7 @@ fi
 ###-end-opencode-completions-###
 
 # Amp CLI
-export PATH="/Users/tristan/.amp/bin:$PATH"
+export PATH="$HOME/.amp/bin:$PATH"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -249,10 +246,11 @@ fpath+=~/.zfunc; autoload -Uz compinit; compinit
 zstyle ':completion:*' menu select
 
 # Added by Antigravity
-export PATH="/Users/tristan/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/tristan/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 
+export PUPPETEER_EXECUTABLE_PATH="/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"

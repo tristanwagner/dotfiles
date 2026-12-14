@@ -2,7 +2,10 @@
   "attribution": {
     "commit": ""
   },
-  "model": "claude-opus-4-6",
+  "permissions": {
+    "allow": ["mcp__codegraph__*"]
+  },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -10,43 +13,73 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/tristan/.claude/hooks/rtk-rewrite.sh"
-          },
+            "command": "~/.claude/hooks/conventional-commit.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
           {
             "type": "command",
-            "command": "/Users/tristan/.claude/hooks/conventional-commit.py"
+            "command": "rtk hook claude"
           }
         ]
       }
     ],
     "PostToolUse": [
       {
-        "matcher": "Bash|Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tristan/.claude/hooks/circuit-breaker.py"
-          }
-        ]
-      },
-      {
         "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/tristan/.claude/hooks/post-edit-check.py",
-            "timeout": 45000
+            "command": "~/.claude/hooks/post-edit-check.py",
+            "timeout": 90
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codegraph prompt-hook"
           }
         ]
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": false,
+    "code-review-anthropics@anthropic-plugin-directory": true,
+    "playwright@anthropic-plugin-directory": false,
+    "github@anthropic-plugin-directory": false,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "deploy-on-aws@anthropic-plugin-directory": false
   },
-  "effortLevel": "xhigh",
-  "agentPushNotifEnabled": true
+  "spinnerTipsEnabled": false,
+  "effortLevel": "low",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "theme": "dark",
+  "editorMode": "vim",
+  "verbose": true,
+  "autoContinueAtUsageLimit": false,
+  "agentPushNotifEnabled": true,
+  "useAutoModeDuringPlan": true,
+  "autoMode": {
+    "allow": ["$defaults"],
+  },
+  "autoMemoryEnabled": false
 }

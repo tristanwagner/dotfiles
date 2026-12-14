@@ -252,6 +252,9 @@ return {
     "AndrewRadev/sideways.vim",
   },
   {
+    "sindrets/diffview.nvim",
+  },
+  {
     "ellisonleao/gruvbox.nvim",
   },
   -- {
@@ -273,85 +276,164 @@ return {
     },
   },
   {
-    "hrsh7th/nvim-cmp",
-    opts = function(
-      _,
-      opts
-    )
-      local has_words_before = function()
-        unpack = unpack
-          or table.unpack
-        local line, col =
-          unpack(
-            vim.api.nvim_win_get_cursor(
-              0
-            )
-          )
-        return col
-            ~= 0
-          and vim.api
-              .nvim_buf_get_lines(
-                0,
-                line
-                  - 1,
-                line,
-                true
-              )[1]
-              :sub(
-                col,
-                col
-              )
-              :match(
-                "%s"
-              )
-            == nil
-      end
-
-      local cmp =
-        require(
-          "cmp"
-        )
-      opts.mapping =
-        {
-          ["<C-Space>"] = cmp.mapping.confirm({
-            behavior = cmp.ConfirmBehavior.Insert,
-            select = true,
-          }),
-          ["<Tab>"] = function(
-            fallback
+    "saghen/blink.cmp",
+    opts = {
+      keymap = {
+        preset = "default",
+        ["<Tab>"] = {
+          function(
+            cmp
           )
             if
-              not cmp.select_next_item()
+              cmp.is_visible()
             then
-              if
-                vim.bo.buftype
-                  ~= "prompt"
-                and has_words_before()
-              then
-                cmp.complete()
-              else
-                fallback()
-              end
+              return cmp.select_next()
+            end
+            local col =
+              vim.api.nvim_win_get_cursor(
+                0
+              )[2]
+            local before =
+              vim.api
+                .nvim_get_current_line()
+                :sub(
+                  col,
+                  col
+                )
+            if
+              col
+                ~= 0
+              and before:match(
+                  "%s"
+                )
+                == nil
+            then
+              cmp.show()
+              return true
             end
           end,
-          ["<S-Tab>"] = function(
-            fallback
+          "snippet_forward",
+          "fallback",
+        },
+        ["<S-Tab>"] = {
+          "select_prev",
+          "snippet_backward",
+          "fallback",
+        },
+        ["<C-Space>"] = false,
+        ["<C-n>"] = {
+          function(
+            cmp
           )
             if
-              not cmp.select_prev_item()
+              cmp.is_visible()
             then
-              if
-                vim.bo.buftype
-                  ~= "prompt"
-                and has_words_before()
-              then
-                cmp.complete()
-              else
-                fallback()
-              end
+              return cmp.select_next()
             end
+            cmp.show()
+            return true
           end,
-        }
-    end,
+          "fallback",
+        },
+        ["<CR>"] = {
+          "accept",
+          "fallback",
+        },
+      },
+    },
+  },
+  {
+    "coder/claudecode.nvim",
+    dependencies = {
+      "folke/snacks.nvim",
+    },
+    config = true,
+    -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
+    -- so `:ClaudeCode` and friends work on a fresh start. Without it, a keys-only
+    -- spec defers loading until a <leader>a* mapping is pressed and the commands
+    -- would not exist yet.
+    cmd = {
+      "ClaudeCode",
+      "ClaudeCodeFocus",
+      "ClaudeCodeSelectModel",
+      "ClaudeCodeAdd",
+      "ClaudeCodeSend",
+      "ClaudeCodeTreeAdd",
+      "ClaudeCodeStatus",
+      "ClaudeCodeStart",
+      "ClaudeCodeStop",
+      "ClaudeCodeOpen",
+      "ClaudeCodeClose",
+      "ClaudeCodeDiffAccept",
+      "ClaudeCodeDiffDeny",
+      "ClaudeCodeCloseAllDiffs",
+    },
+    keys = {
+      {
+        "<leader>a",
+        nil,
+        desc = "AI/Claude Code",
+      },
+      {
+        "<leader>ac",
+        "<cmd>ClaudeCode<cr>",
+        desc = "Toggle Claude",
+      },
+      {
+        "<leader>af",
+        "<cmd>ClaudeCodeFocus<cr>",
+        desc = "Focus Claude",
+      },
+      {
+        "<leader>ar",
+        "<cmd>ClaudeCode --resume<cr>",
+        desc = "Resume Claude",
+      },
+      {
+        "<leader>aC",
+        "<cmd>ClaudeCode --continue<cr>",
+        desc = "Continue Claude",
+      },
+      {
+        "<leader>am",
+        "<cmd>ClaudeCodeSelectModel<cr>",
+        desc = "Select Claude model",
+      },
+      {
+        "<leader>ab",
+        "<cmd>ClaudeCodeAdd %<cr>",
+        desc = "Add current buffer",
+      },
+      {
+        "<leader>as",
+        "<cmd>ClaudeCodeSend<cr>",
+        mode = "v",
+        desc = "Send to Claude",
+      },
+      {
+        "<leader>as",
+        "<cmd>ClaudeCodeTreeAdd<cr>",
+        desc = "Add file",
+        ft = {
+          "NvimTree",
+          "neo-tree",
+          "oil",
+          "minifiles",
+          "netrw",
+          "snacks_picker_list",
+        },
+      },
+      -- Diff management
+      {
+        "<leader>aa",
+        "<cmd>ClaudeCodeDiffAccept<cr>",
+        desc = "Accept diff",
+      },
+      {
+        "<leader>ad",
+        "<cmd>ClaudeCodeDiffDeny<cr>",
+        desc = "Deny diff",
+      },
+    },
   },
 }
